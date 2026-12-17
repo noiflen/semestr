@@ -117,7 +117,10 @@ public class WeatherApiService {
         for (int i = 0; i < list.size() && forecast.size() < 4; i++) {
             JsonObject item = list.get(i).getAsJsonObject();
             String dateTime = item.get("dt_txt").getAsString();
-            if (dateTime.contains("12:00:00")) {
+            String day = dateTime.substring(0, 10);
+            int hour = Integer.parseInt(dateTime.substring(11, 13));
+            boolean alreadyAdded = forecast.stream().anyMatch(f -> f.date().equals(day.substring(5, 10).replace("-", ".")));
+            if (hour >= 12 && !alreadyAdded)  {
                 JsonObject main = item.getAsJsonObject("main");
                 JsonObject weather = item.getAsJsonArray("weather").get(0).getAsJsonObject();
                 forecast.add(new ForecastDay(

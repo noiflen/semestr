@@ -16,7 +16,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.util.List;
-import java.util.Optional;
+
 
 public class WeatherController {
     private static final Logger logger = LoggerFactory.getLogger(WeatherController.class);
@@ -113,7 +113,6 @@ public class WeatherController {
             return;
         }
         query = query.trim();
-        // убираем ", RU" если выбрано из подсказок
         if (query.contains(",")) query = query.substring(0, query.indexOf(",")).trim();
 
         try {
@@ -163,36 +162,35 @@ public class WeatherController {
             onSearchClicked();
         }
     }
-
     private void displayCurrentWeather(CurrentWeather w) {
-        cityNameLabel.setText(w.cityName());
-        tempLabel.setText(String.format("%.1f°C (ощущается как %.1f°C)", w.temp(), w.feelsLike()));
-        descLabel.setText(capitalize(w.description()));
-        weatherIcon.setImage(new Image(
-                "https://openweathermap.org/img/wn/" + w.iconCode() + "@2x.png", true));
+            cityNameLabel.setText(w.cityName());
+            tempLabel.setText(String.format("%.1f°C (ощущается как %.1f°C)", w.temp(), w.feelsLike()));
+            descLabel.setText(capitalize(w.description()));
+            weatherIcon.setImage(new Image(
+                    "https://openweathermap.org/img/wn/" + w.iconCode() + "@2x.png", true));
 
-        String precip = w.precipitation() > 0
-                ? String.format("%.1f мм", w.precipitation())
-                : "нет";
+            String precip = w.precipitation() > 0
+                    ? String.format("%.1f мм", w.precipitation())
+                    : "нет";
 
-        detailsLabel.setText(String.format(
-                "🌡️ Мин/Макс: %.1f / %.1f°C\n" +
-                        "💧 Влажность: %d%%    ☁️ Облачность: %d%%\n" +
-                        "🌬️ Ветер: %.1f м/с (%.0f°)    📉 Давление: %d гПа\n" +
-                        "🌧️ Осадки: %s",
-                w.tempMin(), w.tempMax(),
-                w.humidity(), w.clouds(),
-                w.windSpeed(), w.windDeg(),
-                w.pressure(),
-                precip));
-    }
+            detailsLabel.setText(String.format(
+                    "Мин/Макс: %.1f / %.1f°C\n" +
+                            "Влажность: %d%%    Облачность: %d%%\n" +
+                            "Ветер: %.1f м/с (%.0f°)    Давление: %d гПа\n" +
+                            "Осадки: %s",
+                    w.tempMin(), w.tempMax(),
+                    w.humidity(), w.clouds(),
+                    w.windSpeed(), w.windDeg(),
+                    w.pressure(),
+                    precip));
+        }
 
     private void displayForecast(List<ForecastDay> forecast) {
         forecastBox.getChildren().clear();
         for (ForecastDay day : forecast) {
-            HBox row = new HBox(10);
+            HBox row = new HBox(15);
             row.setAlignment(Pos.CENTER_LEFT);
-            row.setPadding(new Insets(5));
+            row.setPadding(new Insets(8));
             row.setStyle("-fx-background-color: #f4f4f4; -fx-background-radius: 8;");
 
             Label dateLbl = new Label(day.date());
@@ -203,7 +201,7 @@ public class WeatherController {
             icon.setFitHeight(40);
             icon.setFitWidth(40);
 
-            Label tempLbl = new Label(String.format("%.1fВ°C", day.temp()));
+            Label tempLbl = new Label(String.format("%.1f°C", day.temp()));
             tempLbl.setStyle("-fx-min-width: 60px;");
 
             Label descLbl = new Label(capitalize(day.description()));
@@ -212,6 +210,8 @@ public class WeatherController {
             forecastBox.getChildren().add(row);
         }
     }
+
+
 
     private void refreshFavoritesList() {
         favoritesList.getItems().setAll(dbService.getFavoriteCities());

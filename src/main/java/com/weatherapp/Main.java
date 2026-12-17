@@ -108,6 +108,7 @@ public class Main extends Application {
         Label detailsLabel = new Label("Введите город для отображения погоды");
         detailsLabel.setStyle("-fx-font-size: 14px; -fx-text-fill: #34495e; -fx-padding: 10px;");
         detailsLabel.setWrapText(true);
+        detailsLabel.setMaxWidth(400);
         controller.setDetailsLabel(detailsLabel);
 
         currentWeatherBox.getChildren().addAll(cityNameLabel, weatherIcon, tempLabel, descLabel, detailsLabel);
