@@ -1,0 +1,9 @@
+.idea/
+*.iml
+target/
+logs/
+*.mv.db
+*.trace.db
+weather_db*git add .gitignore
+           git commit -m "Добавлен .gitignore"
+           git push
